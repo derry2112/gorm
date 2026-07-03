@@ -25,7 +25,10 @@ func main() {
 	}
 	defer db.Close()
 
-	if err := db.Gorm.AutoMigrate(&model.User{}); err != nil {
+	if err := db.Gorm.AutoMigrate(
+		&model.User{},
+		&model.Role{},
+	); err != nil {
 		logger.Error("migrate database", "error", err)
 		os.Exit(1)
 	}
